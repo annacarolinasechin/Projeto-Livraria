@@ -1,0 +1,23 @@
+﻿@model LoginViewModel
+@{ ViewData["Title"] = "Entrar"; }
+
+<section class="cartao estreito">
+    <h1>Entrar</h1>
+    <p class="apoio">Use o e-mail e a senha da sua conta.</p>
+
+    <form asp-action="Login" method="post" novalidate>
+        <div asp-validation-summary="ModelOnly" class="aviso aviso-erro"></div>
+
+        <label asp-for="Email"></label>
+        <input asp-for="Email" autocomplete="username" autofocus />
+        <span asp-validation-for="Email" class="erro"></span>
+
+        <label asp-for="Senha"></label>
+        <input asp-for="Senha" autocomplete="current-password" />
+        <span asp-validation-for="Senha" class="erro"></span>
+
+        <button type="submit" class="botao">Entrar</button>
+    </form>
+
+    <p class="apoio">Ainda não tem conta? <a asp-action="Registrar">Criar conta</a></p>
+</section>
