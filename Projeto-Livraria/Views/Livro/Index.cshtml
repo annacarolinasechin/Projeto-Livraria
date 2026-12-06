@@ -1,0 +1,32 @@
+﻿@model IEnumerable<Livro>
+@{ ViewData["Title"] = "Acervo"; }
+
+<div class="cabecalho">
+    <h1>Acervo</h1>
+    <a class="botao" asp-action="Cadastrar">Cadastrar livros</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="cartao vazio">
+        <p>Nenhum livro cadastrado ainda.</p>
+        <a class="botao" asp-action="Cadastrar">Cadastrar o primeiro livro</a>
+    </div>
+}
+else
+{
+    <ul class="estante">
+        @foreach (var l in Model)
+        {
+            <li class="livro">
+                <div class="lombada" aria-hidden="true"></div>
+                <div class="livro-corpo">
+                    <h2>@l.Nome</h2>
+                    <p class="isbn">ISBN @l.Isbn</p>
+                    <p>@l.Descricao</p>
+                </div>
+                <p class="preco">@l.Valor.ToString("C2", new System.Globalization.CultureInfo("pt-BR"))</p>
+            </li>
+        }
+    </ul>
+}
